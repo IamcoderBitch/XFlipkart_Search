@@ -13,7 +13,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
-
 import demo.wrappers.Wrappers;
 
 import java.time.Duration;
@@ -31,13 +30,12 @@ public class TestCases {
 
         Wrappers wp = new Wrappers(driver);
 
-        // closing the login pop-up
+        
         wp.click(By.xpath("//span[@role='button']"));
 
-        // searching washing machine
+     
         wp.enterText(By.name("q"), "Washing Machine");
         wp.click(By.xpath("//button[@type='submit']"));
-
         wp.click(By.xpath("//div[normalize-space()='Popularity']"));
 
         Thread.sleep(3000); // wait for sorting to apply
@@ -71,7 +69,7 @@ public class TestCases {
 
         // close login popup again
         // wrappers.click(By.xpath("//span[@role='button']"));
-        wrappers.enterText(By.name("q"), "Iphone"); // searching for iphone
+        wrappers.enterText(By.name("q"), "iPhone"); // searching for iphone
         wrappers.click(By.xpath("//button[@type='submit']")); // searching for iphone
         Thread.sleep(2000);
         wrappers.click(By.xpath("//div[@title='20% or more']//div[@class='ybaCDx']")); // under discount filter 20% or
@@ -99,7 +97,7 @@ public class TestCases {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         // close login popup again
         // wrappers.click(By.xpath("//span[@role='button']"));
-        wrappers.enterText(By.name("q"), "Coffe Mug"); // searching for iphone
+        wrappers.enterText(By.name("q"), "Coffee Mug"); // searching for iphone
         wrappers.click(By.xpath("//button[@type='submit']")); // searching for iphone
 
         Thread.sleep(4000); // wait for results to load
