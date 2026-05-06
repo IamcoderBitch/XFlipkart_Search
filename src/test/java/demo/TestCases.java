@@ -119,6 +119,7 @@ public class TestCases {
                 title = t;
                 image = i;
                 reviews = r;
+
             }
         }
 
@@ -177,6 +178,8 @@ public class TestCases {
             System.out.println("Reviews: " + p.reviews);
 
         }
+
+       //happy testing
 
     }
 
