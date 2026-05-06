@@ -7,7 +7,10 @@ public class App {
         System.out.println("Hello Autmation Wizards!");
     }
 
+  
+
     public static void main(String[] args) throws InterruptedException, MalformedURLException {
         new App().getGreeting();
-    }
+
+       }
 }
