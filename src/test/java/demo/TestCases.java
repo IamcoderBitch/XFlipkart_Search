@@ -55,6 +55,8 @@ public class TestCases {
             }
         }
 
+        System.out.println("TestCase01 passed");
+
     }
 
     @Test
@@ -81,6 +83,7 @@ public class TestCases {
             }
         }
 
+        
     }
 
     @Test
@@ -89,17 +92,16 @@ public class TestCases {
         driver.get("https://www.flipkart.com");
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        // close login popup again
-        // wrappers.click(By.xpath("//span[@role='button']"));
+       
         wrappers.enterText(By.name("q"), "Coffee Mug"); 
         wrappers.click(By.xpath("//button[@type='submit']")); 
 
-        Thread.sleep(4000); // wait for results to load
+        Thread.sleep(4000); 
 
         WebElement fourStarFilter = driver
                 .findElement(By.xpath("//div[contains(text(),'4') and contains(text(),'above')]"));
         wait.until(ExpectedConditions.elementToBeClickable(fourStarFilter));
-        fourStarFilter.click(); // filter by 4 stars & above
+        fourStarFilter.click(); 
 
         By productCard = By.xpath("//div[contains(@class,'RGLWAk')]");
 
@@ -159,11 +161,11 @@ public class TestCases {
                 }
 
             } catch (StaleElementReferenceException e) {
-                i--; // retry
+                i--; 
             }
         }
 
-        // Sort by reviews (descending)
+        
         productList.sort((a, b) -> b.reviews - a.reviews);
 
         // Print top 5
@@ -178,7 +180,7 @@ public class TestCases {
 
     }
 
-    // ─── Setup & Teardown ─────────────────────────────────────────
+    
     @BeforeTest
     public void startBrowser() {
         System.setProperty("java.util.logging.config.file", "logging.properties");

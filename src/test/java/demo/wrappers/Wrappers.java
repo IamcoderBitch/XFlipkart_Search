@@ -12,19 +12,21 @@ public class Wrappers {
     WebDriverWait wait;
 
     public Wrappers(WebDriver driver) {
-        this.driver = driver;
-        
-    }
+    this.driver = driver;
+    this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+}
 
     public void enterText(By locator, String text) {
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         element.clear();
+        System.out.println("TypeElement " + text);
         element.sendKeys(text);
      
     }
 
     public void click(By locator) {
-        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
+        System.out.println("ClickElement " + locator.toString());
+wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 
     public List<WebElement> getElements(By locator) {
