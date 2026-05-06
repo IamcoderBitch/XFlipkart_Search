@@ -29,11 +29,7 @@ public class TestCases {
     public void testCase01() throws InterruptedException {
 
         Wrappers wp = new Wrappers(driver);
-
-        
         wp.click(By.xpath("//span[@role='button']"));
-
-     
         wp.enterText(By.name("q"), "Washing Machine");
         wp.click(By.xpath("//button[@type='submit']"));
         wp.click(By.xpath("//div[normalize-space()='Popularity']"));
@@ -59,7 +55,6 @@ public class TestCases {
             }
         }
 
-        System.out.println("number of products with rating >= 4.0: " + count);
     }
 
     @Test
@@ -67,18 +62,17 @@ public class TestCases {
         wrappers = new Wrappers(driver);
         driver.get("https://www.flipkart.com");
 
-        // close login popup again
-        // wrappers.click(By.xpath("//span[@role='button']"));
-        wrappers.enterText(By.name("q"), "iPhone"); // searching for iphone
-        wrappers.click(By.xpath("//button[@type='submit']")); // searching for iphone
+      
+        wrappers.enterText(By.name("q"), "iPhone"); 
+        wrappers.click(By.xpath("//button[@type='submit']")); 
         Thread.sleep(2000);
-        wrappers.click(By.xpath("//div[@title='20% or more']//div[@class='ybaCDx']")); // under discount filter 20% or
-                                                                                       // more
+        wrappers.click(By.xpath("//div[@title='20% or more']//div[@class='ybaCDx']")); 
+                                                                                       
         Thread.sleep(2000);
         List<WebElement> discountList = wrappers.getElements(By.xpath("//div[@class='HQe8jr']"));
         int count = 0;
         for (WebElement discount : discountList) {
-            String discountText = discount.getText().replaceAll("[^0-9]", ""); // Extract numeric part
+            String discountText = discount.getText().replaceAll("[^0-9]", ""); 
             if (!discountText.isEmpty()) {
                 int discountValue = Integer.parseInt(discountText);
                 if (discountValue >= 17) {
@@ -86,7 +80,7 @@ public class TestCases {
                 }
             }
         }
-        System.out.println("number of products with discount 17% or more: " + count);
+
     }
 
     @Test
@@ -97,17 +91,15 @@ public class TestCases {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         // close login popup again
         // wrappers.click(By.xpath("//span[@role='button']"));
-        wrappers.enterText(By.name("q"), "Coffee Mug"); // searching for iphone
-        wrappers.click(By.xpath("//button[@type='submit']")); // searching for iphone
+        wrappers.enterText(By.name("q"), "Coffee Mug"); 
+        wrappers.click(By.xpath("//button[@type='submit']")); 
 
         Thread.sleep(4000); // wait for results to load
 
-        WebElement fourStarFilter = driver.findElement(By.xpath("//div[contains(text(),'4') and contains(text(),'above')]"));
+        WebElement fourStarFilter = driver
+                .findElement(By.xpath("//div[contains(text(),'4') and contains(text(),'above')]"));
         wait.until(ExpectedConditions.elementToBeClickable(fourStarFilter));
         fourStarFilter.click(); // filter by 4 stars & above
-
-        // Wait for results to refresh
-        Thread.sleep(3000);
 
         By productCard = By.xpath("//div[contains(@class,'RGLWAk')]");
 
@@ -181,7 +173,7 @@ public class TestCases {
             System.out.println("Title: " + p.title);
             System.out.println("Image URL: " + p.image);
             System.out.println("Reviews: " + p.reviews);
-            System.out.println("---------------------------");
+
         }
 
     }

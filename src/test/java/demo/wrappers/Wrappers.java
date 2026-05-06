@@ -13,7 +13,7 @@ public class Wrappers {
 
     public Wrappers(WebDriver driver) {
         this.driver = driver;
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        
     }
 
     public void enterText(By locator, String text) {
@@ -35,7 +35,5 @@ public class Wrappers {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
     }
 
-    public void sleep(int millis) throws InterruptedException {
-        Thread.sleep(millis);
-    }
+    
 }
